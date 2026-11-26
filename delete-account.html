@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Delete Account &amp; Data — Daily Khata</title>
+  <style>
+    :root { --bg: #0b1120; --card: #131c31; --text: #e2e8f0; --muted: #94a3b8; --danger: #ef4444; --border: #1e293b; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; padding: 24px 16px; }
+    .container { max-width: 680px; margin: 0 auto; background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 32px 24px; }
+    h1 { margin-top: 0; color: #fff; font-size: 1.55rem; }
+    h2 { color: #f87171; font-size: 1.1rem; margin-top: 22px; }
+    label { display: block; font-size: 0.85rem; color: var(--muted); margin: 12px 0 6px; }
+    input, textarea { width: 100%; padding: 11px 14px; border-radius: 10px; border: 1px solid #334155; background: #0b1120; color: #fff; font-size: 0.92rem; }
+    button { margin-top: 16px; width: 100%; padding: 12px; border: 0; border-radius: 12px; background: var(--danger); color: #fff; font-weight: 700; font-size: 0.95rem; cursor: pointer; }
+    .note { font-size: 0.85rem; color: var(--muted); margin-top: 14px; }
+    a { color: #38bdf8; }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <h1>Delete Account &amp; Data — Daily Khata</h1>
+    <p><strong>Developer:</strong> Sharanan Ghosh &nbsp;|&nbsp; <a href="index.html">Back to Privacy Policy</a></p>
+
+    <h2>Option 1: Delete Instantly Inside the App</h2>
+    <ol>
+      <li>Open <strong>Daily Khata</strong> on your Android phone.</li>
+      <li>Tap the top-left <strong>Menu (☰)</strong> icon and select <strong>Login &amp; Google Backup</strong>.</li>
+      <li>Tap <strong>Delete Account &amp; Cloud Data</strong> and confirm. Your account and cloud records are permanently deleted immediately.</li>
+    </ol>
+
+    <h2>Option 2: Request Deletion Online (Without the App)</h2>
+    <p>If you already uninstalled Daily Khata, enter the Gmail address you used for Google Backup below to open a pre-filled deletion request email:</p>
+
+    <form id="del-form">
+      <label for="email">Registered Google Email Address</label>
+      <input id="email" type="email" required placeholder="yourname@gmail.com">
+      <label for="reason">Optional Note</label>
+      <textarea id="reason" rows="3" placeholder="Please permanently delete my Daily Khata account and all cloud backup data."></textarea>
+      <button type="submit">Send Account Deletion Request</button>
+    </form>
+
+    <p class="note"><strong>What gets deleted:</strong> Your Firebase Authentication user profile (Name, Email, User ID) and all cloud-synced expense, credit (baki), and bazar records are permanently erased within 7 days. No financial records are retained after deletion.</p>
+  </main>
+
+  <script>
+    document.getElementById('del-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const userEmail = document.getElementById('email').value.trim();
+      const note = document.getElementById('reason').value.trim() || 'Please delete my Daily Khata account and all cloud data.';
+      const subject = encodeURIComponent('Daily Khata — Account & Data Deletion Request');
+      const body = encodeURIComponent('Registered Email: ' + userEmail + '\n\nRequest: ' + note);
+      window.location.href = 'mailto:indiansoftware.sharanan@gmail.com?subject=' + subject + '&body=' + body;
+    });
+  </script>
+</body>
+</html>
