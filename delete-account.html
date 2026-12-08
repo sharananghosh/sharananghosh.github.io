@@ -11,6 +11,7 @@
       --text: #0f172a;
       --muted: #475569;
       --accent: #dc2626;
+      --accent-hover: #b91c1c;
       --link: #2563eb;
       --border: #e2e8f0;
     }
@@ -41,6 +42,7 @@
     h2 {
       font-size: 1.15rem;
       margin-top: 22px;
+      color: #1e293b;
     }
     a {
       color: var(--link);
@@ -49,12 +51,57 @@
     a:hover {
       text-decoration: underline;
     }
-    .box {
-      background: #fef2f2;
+    .form-box {
+      background: #fff5f5;
       border: 1px solid #fecaca;
       border-radius: 12px;
-      padding: 14px 16px;
+      padding: 20px;
       margin: 16px 0;
+    }
+    label {
+      display: block;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 6px;
+    }
+    input[type="email"], textarea {
+      width: 100%;
+      box-sizing: border-box;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: #0f172a;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      margin-bottom: 14px;
+      outline: none;
+      font-family: inherit;
+    }
+    input[type="email"]:focus, textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.15);
+    }
+    .btn-submit {
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      padding: 12px 20px;
+      font-size: 0.98rem;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      width: 100%;
+      transition: background 0.2s;
+    }
+    .btn-submit:hover {
+      background: var(--accent-hover);
+    }
+    .note-text {
+      font-size: 0.88rem;
+      color: #64748b;
+      margin-top: 12px;
+      line-height: 1.5;
     }
   </style>
 </head>
@@ -63,7 +110,8 @@
     <div class="card">
       <h1>Account &amp; Cloud Data Deletion — Daily Khata</h1>
       <p>
-        <strong>App Package:</strong> com.aistudio.dailykhata.vbnqwr<br />
+        <strong>App:</strong> Daily Khata<br />
+        <strong>Developer:</strong> Sharanan Ghosh<br />
         <strong>Support Email:</strong> <a href="mailto:indiansoftware.sharanan@gmail.com">indiansoftware.sharanan@gmail.com</a>
       </p>
 
@@ -77,23 +125,60 @@
         This immediately and permanently deletes all your backed-up Khata entries, Bazar checklist items, and cloud receipt photos from Firebase Cloud Firestore, removes your account authentication record, and clears your local account data.
       </p>
 
-      <h2>Option 2: Request Deletion by Email</h2>
-      <div class="box">
-        If you no longer have access to the app on your device, send an email to
-        <a href="mailto:indiansoftware.sharanan@gmail.com?subject=Delete%20Daily%20Khata%20Account%20and%20Data">indiansoftware.sharanan@gmail.com</a>
-        from the Google account email address you used to sign in, with the subject line:
-        <strong>Delete Daily Khata Account and Data</strong>.
+      <h2>Option 2: Request Deletion Online (Without the App)</h2>
+      <div class="form-box">
+        <p style="margin-top: 0; color: #475569; font-size: 0.95rem;">
+          If you already uninstalled Daily Khata, enter the Gmail address you used for Google Backup below to open a pre-filled deletion request email:
+        </p>
+
+        <form onsubmit="handleOnlineDelete(event)">
+          <label for="regEmail">Registered Google Email Address</label>
+          <input 
+            type="email" 
+            id="regEmail" 
+            placeholder="yourname@gmail.com" 
+            required 
+          />
+
+          <label for="reqNote">Optional Note</label>
+          <textarea 
+            id="reqNote" 
+            rows="3"
+          >Please permanently delete my Daily Khata account and all cloud backup data.</textarea>
+
+          <button type="submit" class="btn-submit">Send Account Deletion Request</button>
+        </form>
+
+        <div class="note-text">
+          <strong>What gets deleted:</strong> Your Firebase Authentication user profile (Name, Email, User ID) and all cloud-synced expense, credit (baki), and bazar records are permanently erased within 7 business days. No financial records are retained after deletion.
+        </div>
       </div>
 
       <h2>Data Deleted vs. Retention</h2>
       <ul>
         <li><strong>Deleted permanently:</strong> Firebase Auth user profile, all Khata &amp; Party Due records, Bazar items, and uploaded receipt photos stored in Cloud Firestore.</li>
-        <li><strong>Processing time:</strong> In-app deletion is immediate. Email deletion requests are completed within 7 business days.</li>
+        <li><strong>Processing time:</strong> In-app deletion is immediate. Online email deletion requests are completed within 7 business days.</li>
         <li><strong>Offline Guest Mode data:</strong> Records created without signing in are stored solely on your device and can be cleared anytime by uninstalling the app or clearing app storage in Android Settings.</li>
       </ul>
 
       <p><a href="index.html">&larr; Back to Privacy Policy</a></p>
     </div>
   </div>
+
+  <script>
+    function handleOnlineDelete(e) {
+      e.preventDefault();
+      var email = document.getElementById("regEmail").value.trim();
+      var note = document.getElementById("reqNote").value.trim();
+      var subject = encodeURIComponent("Delete Daily Khata Account & Cloud Data");
+      var body = encodeURIComponent(
+        "Please permanently delete my Daily Khata account and all associated cloud data.\n\n" +
+        "Registered Google Email: " + email + "\n" +
+        "Note: " + note + "\n\n" +
+        "Sent via online account deletion form."
+      );
+      window.location.href = "mailto:indiansoftware.sharanan@gmail.com?subject=" + subject + "&body=" + body;
+    }
+  </script>
 </body>
 </html>
