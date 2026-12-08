@@ -62,6 +62,26 @@
     a:hover {
       text-decoration: underline;
     }
+    /* একদম আলাদা ও আকর্ষণীয় লাল ব্যাজ স্টাইল */
+    .deletion-highlight-link {
+      color: #dc2626 !important;
+      font-weight: 700;
+      background: #fef2f2;
+      border: 1.5px solid #f87171;
+      padding: 4px 10px;
+      border-radius: 6px;
+      text-decoration: none !important;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.2s ease;
+    }
+    .deletion-highlight-link:hover {
+      background: #fee2e2;
+      color: #991b1b !important;
+      border-color: #dc2626;
+      box-shadow: 0 2px 6px rgba(220, 38, 38, 0.15);
+    }
     .footer {
       margin-top: 28px;
       padding-top: 16px;
@@ -76,7 +96,8 @@
     <div class="card">
       <h1>Privacy Policy — Daily Khata</h1>
       <div class="meta">
-        <strong>App Package:</strong> com.aistudio.dailykhata.vbnqwr<br />
+        <strong>App:</strong> Daily Khata<br />
+        <strong>Developer:</strong> Sharanan Ghosh<br />
         <strong>Developer Contact:</strong> <a href="mailto:indiansoftware.sharanan@gmail.com">indiansoftware.sharanan@gmail.com</a><br />
         <strong>Last Updated:</strong> December 7, 2026
       </div>
@@ -125,7 +146,10 @@
 
       <h2>7. Account &amp; Data Deletion</h2>
       <p>
-        You can permanently delete your Google-backed cloud account and all synchronized ledger entries, bazar items, and receipt photos anytime directly inside the app via <strong>Menu Drawer &rarr; Delete Account &amp; Cloud Data</strong>, or by visiting our <a href="delete-account.html">Account &amp; Data Deletion Page</a>.
+        You can permanently delete your Google-backed cloud account and all synchronized ledger entries, bazar items, and receipt photos anytime directly inside the app via <strong>Menu Drawer &rarr; Delete Account &amp; Cloud Data</strong>, or by visiting our 
+        <a href="delete-account.html" class="deletion-highlight-link">
+          🗑️ Account &amp; Data Deletion Page &rarr;
+        </a>.
       </p>
 
       <h2>8. Children's Privacy</h2>
