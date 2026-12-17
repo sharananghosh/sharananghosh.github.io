@@ -99,65 +99,78 @@
         <strong>App:</strong> Daily Khata<br />
         <strong>Developer:</strong> Sharanan Ghosh<br />
         <strong>Developer Contact:</strong> <a href="mailto:indiansoftware.sharanan@gmail.com">indiansoftware.sharanan@gmail.com</a><br />
-        <strong>Last Updated:</strong> December 7, 2026
+        <strong>Last Updated:</strong> December 17, 2026
       </div>
 
       <p>
-        Daily Khata is an offline-first personal and small-shop bookkeeping application designed to help users manage daily expenses, income, party dues, and smart bazar checklists. We respect your privacy and are committed to protecting your personal and financial information.
+        Daily Khata is an offline-first personal, business, and staff bookkeeping application designed to help users manage daily expenses, income, Business Khata Book (party dues), Staff &amp; Payroll (attendance, advances, and salaries), and smart Daily Bazar checklists. We respect your privacy and are committed to protecting your personal and financial information.
       </p>
 
       <h2>1. Data Stored Locally on Your Device (Guest Mode)</h2>
       <p>
-        By default, all ledger entries (Khata, Party Dues, and Bazar lists), app preferences (language, currency, country, budget), and attached bill or voucher photos remain stored strictly on your device using an offline local Room database and private app-internal storage. We do not access, read, sell, or share your local Guest Mode records.
+        By default, all records—including Personal Khata entries, Business Khata Book (customer/party dues, payments, finger signatures, and customer photos), Staff &amp; Payroll records (staff names, phone numbers, roles, monthly/daily salary rates, joining dates, daily attendance/leave, overtime, bonus, fines, advances, salary payments, and staff profile photos), Daily Bazar lists, attached bill/voucher photos, and app preferences (language, currency, country, budget, theme, PIN/biometric lock)—remain stored strictly on your device using an offline local Room database and private app-internal storage.
+      </p>
+      <p>
+        We do not access, read, sell, or share your local Guest Mode records. In Guest Mode, the developer holds no backup copy—uninstalling the app, clearing app data, or losing your phone without Cloud Sync or a JSON backup will permanently erase local data.
       </p>
 
-      <h2>2. Optional Google Sign-In &amp; Cloud Backup</h2>
+      <h2>2. Optional Google Sign-In, Cloud Backup &amp; Portability</h2>
       <ul>
         <li>You may optionally sign in using your Google account (via Android Credential Manager and Firebase Authentication).</li>
         <li>When signed in, we access your basic Google profile identifiers (User ID, display name, and email address) solely to authenticate you and isolate your cloud backup.</li>
-        <li>Your ledger entries, bazar checklist items, and attached bill/receipt photos are encrypted in transit and stored privately under your own Firebase Cloud Firestore account path so you can restore them across sessions or devices.</li>
-        <li>Your signed-in entries and receipt photos are isolated to your Google account and are hidden from Guest Mode whenever you sign out.</li>
+        <li>Your Personal Khata entries, Business Khata Book records, Staff &amp; Payroll records (staff profiles, attendance, and payroll entries), Bazar checklist items, and backed-up bill/receipt photos are encrypted in transit and stored privately under your own Firebase Cloud Firestore account path so you can restore them across sessions or devices.</li>
+        <li>Your signed-in records and receipt photos are isolated to your Google account and are hidden from Guest Mode whenever you sign out.</li>
+        <li>You can export and restore portable JSON backups anytime, and because Daily Khata is offline-first, your installed app and local data continue functioning offline even if cloud sync or updates are discontinued in the future.</li>
       </ul>
 
-      <h2>3. Camera, Receipt Photos &amp; Media Access</h2>
+      <h2>3. Camera, Photos, Contacts, Voice &amp; On-Device OCR</h2>
       <ul>
-        <li><strong>System Camera &amp; Photo Picker:</strong> You can attach bill or voucher photos to transactions using your device's system Camera launcher or Android's zero-permission Photo Picker. Daily Khata does not request broad gallery or storage read permissions (<code>READ_MEDIA_IMAGES</code> / <code>READ_EXTERNAL_STORAGE</code>) and does not collect photos without your explicit selection.</li>
-        <li>Attached receipt photos are stored inside app-private storage, shared only if you choose to send a WhatsApp due reminder or entry share, and deleted when you remove the receipt or delete your account.</li>
+        <li><strong>Bill/Voucher Photos &amp; Staff Profile Photos:</strong> You can attach bill/voucher photos and staff profile photos using your device's system Camera launcher or Android's zero-permission Photo Picker. Daily Khata does not request broad gallery or storage read permissions (<code>READ_MEDIA_IMAGES</code> / <code>READ_EXTERNAL_STORAGE</code>) and does not collect photos without your explicit selection.</li>
+        <li><strong>Customer Profile Photos (Business Khata Book):</strong> Customer profile photos are captured strictly via the live system Camera launcher for privacy.</li>
+        <li><strong>Customer &amp; Staff Consent:</strong> You (the user or business owner) are solely responsible for obtaining prior consent from your customers and staff/employees before storing their photos, phone numbers, addresses, signatures, attendance, or payroll details, and for sending lawful WhatsApp reminders or salary slips.</li>
+        <li><strong>Contacts, Voice &amp; On-Device OCR:</strong> The zero-permission Contact Picker shares only the single contact you select. Voice entry and on-device ML Kit bill OCR scanning run strictly when triggered by you.</li>
+        <li>All locally attached photos are stored inside app-private storage, shared only when you initiate a WhatsApp share/receipt, and deleted when you remove the item or delete your account.</li>
       </ul>
 
-      <h2>4. Phone Numbers, WhatsApp &amp; Local Exports</h2>
+      <h2>4. Phone Numbers, WhatsApp, UPI QR &amp; Local Exports</h2>
       <ul>
-        <li>Customer phone numbers and your shop profile name/phone are entered optionally by you and stored on your device solely to format WhatsApp due reminders or PDF ledger statements when you initiate sharing.</li>
-        <li>Monthly, full-year, all-time, and single-party PDF/CSV exports are generated locally on your device.</li>
+        <li>Customer and staff phone numbers, addresses, and your shop profile name/phone/UPI ID are entered optionally by you and stored on your device solely to format WhatsApp due reminders, digital receipts, staff salary slips, or PDF ledger statements when you initiate sharing.</li>
+        <li><strong>UPI QR &amp; Finger Signatures:</strong> UPI QR codes only encode your entered UPI ID locally—Daily Khata never processes, holds, or transfers funds. The finger signature pad creates an informal receipt note only and is not a legally certified digital signature.</li>
+        <li>Monthly, full-year, all-time, single-party passbook, monthly staff statement, and individual salary slip PDF/CSV exports are generated locally on your device.</li>
       </ul>
 
       <h2>5. Permissions Used</h2>
       <ul>
         <li><strong>Internet &amp; Network State:</strong> Used for optional Google Sign-In/Firestore backup and loading Google AdMob ads.</li>
-        <li><strong>Bluetooth (Connect / Scan):</strong> Requested only when you choose to print a thermal slip to a paired Bluetooth receipt printer.</li>
-        <li><strong>Notifications (Optional):</strong> Requested only if you enable the daily 9:00 PM ledger reminder.</li>
+        <li><strong>Bluetooth (Connect / Scan — <code>neverForLocation</code>):</strong> Requested only when you choose to print a 58mm thermal slip (customer receipt or staff salary slip) to a paired Bluetooth thermal printer.</li>
+        <li><strong>Notifications (Optional):</strong> Requested only if you enable daily or due reminder notifications.</li>
         <li><strong>Biometric / App Lock (Optional):</strong> Used locally on your device via Android BiometricPrompt if you enable App Lock.</li>
       </ul>
 
       <h2>6. Advertising (Google AdMob)</h2>
       <p>
-        Daily Khata displays Google AdMob advertisements (banner, interstitial, and opt-in rewarded ads for optional export unlocks). Google AdMob may collect device identifiers and usage signals in accordance with <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a>.
+        Daily Khata displays policy-compliant Google AdMob advertisements (Banner, Native, App Open, Interstitial ads on report/PDF/salary slip shares &amp; exports, and optional opt-in Rewarded ads for attaching customer/staff profile photos or backing up receipt photos). Google AdMob may collect the Advertising ID (<code>AD_ID</code>) and usage signals in accordance with <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a>.
       </p>
 
-      <h2>7. Account &amp; Data Deletion</h2>
+      <h2>7. Bookkeeping &amp; Payroll Disclaimer</h2>
       <p>
-        You can permanently delete your Google-backed cloud account and all synchronized ledger entries, bazar items, and receipt photos anytime directly inside the app via <strong>Menu Drawer &rarr; Delete Account &amp; Cloud Data</strong>, or by visiting our 
+        Daily Khata is a personal, shop, and staff bookkeeping helper only—it is not a bank, payment gateway, licensed tax/GST/PF/ESI/accounting software, or statutory HR/labor-law compliance system. Users must independently verify all balances, Voice/OCR auto-fills, attendance, overtime, advances, and net salary calculations before making payments.
+      </p>
+
+      <h2>8. Account &amp; Data Deletion</h2>
+      <p>
+        You can permanently delete your Google-backed cloud account and all synchronized Personal Khata, Business Khata Book, Staff &amp; Payroll, Bazar items, and receipt photos anytime directly inside the app via <strong>Menu Drawer &rarr; Delete Account &amp; Cloud Data</strong>, or by visiting our 
         <a href="delete-account.html" class="deletion-highlight-link">
           🗑️ Account &amp; Data Deletion Page &rarr;
         </a>.
       </p>
 
-      <h2>8. Children's Privacy</h2>
+      <h2>9. Children's Privacy</h2>
       <p>
-        Daily Khata is not directed at children under 13 years of age, and we do not knowingly collect personal information from children.
+        Daily Khata is not directed at children under 13 years of age (or the minimum legal age in your region), and we do not knowingly collect personal information from children.
       </p>
 
-      <h2>9. Changes to This Policy</h2>
+      <h2>10. Changes to This Policy</h2>
       <p>
         We may update this Privacy Policy to reflect new features or legal requirements. Any updates will be published on this page with an updated revision date.
       </p>
