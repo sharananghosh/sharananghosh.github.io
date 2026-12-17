@@ -122,7 +122,7 @@
         <li>Tap <strong>Delete Account &amp; Cloud Data</strong> and confirm deletion.</li>
       </ol>
       <p>
-        This immediately and permanently deletes all your backed-up Khata entries, Bazar checklist items, and cloud receipt photos from Firebase Cloud Firestore, removes your account authentication record, and clears your local account data.
+        This immediately and permanently deletes all your backed-up Personal Khata entries, Business Khata Book (party due) records, Staff &amp; Payroll records (staff profiles, attendance, advances, and salary payments), Bazar checklist items, and cloud receipt photos from Firebase Cloud Firestore, removes your account authentication record, and clears your local signed-in account data.
       </p>
 
       <h2>Option 2: Request Deletion Online (Without the App)</h2>
@@ -144,21 +144,21 @@
           <textarea 
             id="reqNote" 
             rows="3"
-          >Please permanently delete my Daily Khata account and all cloud backup data.</textarea>
+          >Please permanently delete my Daily Khata account and all cloud backup data (Khata, Business Khata Book, Staff &amp; Payroll, and Bazar).</textarea>
 
           <button type="submit" class="btn-submit">Send Account Deletion Request</button>
         </form>
 
         <div class="note-text">
-          <strong>What gets deleted:</strong> Your Firebase Authentication user profile (Name, Email, User ID) and all cloud-synced expense, credit (baki), and bazar records are permanently erased within 7 business days. No financial records are retained after deletion.
+          <strong>What gets deleted:</strong> Your Firebase Authentication user profile (Name, Email, User ID) and all cloud-synced Personal Khata, Business Khata Book (credit/baki), Staff &amp; Payroll, and Bazar records are permanently erased within 7 business days. No financial or payroll records are retained after deletion.
         </div>
       </div>
 
       <h2>Data Deleted vs. Retention</h2>
       <ul>
-        <li><strong>Deleted permanently:</strong> Firebase Auth user profile, all Khata &amp; Party Due records, Bazar items, and uploaded receipt photos stored in Cloud Firestore.</li>
+        <li><strong>Deleted permanently:</strong> Firebase Auth user profile, all Personal Khata &amp; Business Khata Book (Party Due) records, all Staff &amp; Payroll records (staff profiles, daily attendance, and salary/advance entries), Bazar items, and uploaded receipt photos stored in Cloud Firestore.</li>
         <li><strong>Processing time:</strong> In-app deletion is immediate. Online email deletion requests are completed within 7 business days.</li>
-        <li><strong>Offline Guest Mode data:</strong> Records created without signing in are stored solely on your device and can be cleared anytime by uninstalling the app or clearing app storage in Android Settings.</li>
+        <li><strong>Offline Guest Mode data:</strong> Records and photos (including customer or staff profile photos) created without signing in are stored solely on your device and can be cleared anytime by uninstalling the app or clearing app storage in Android Settings.</li>
       </ul>
 
       <p><a href="index.html">&larr; Back to Privacy Policy</a></p>
